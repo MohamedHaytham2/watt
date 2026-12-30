@@ -71,3 +71,12 @@ footer{color:var(--muted);font-size:.76rem;text-align:center;padding:2rem 0 2.6r
   .stats div:nth-child(2){border-right:0;padding-right:1.4rem}
   .top{flex-wrap:wrap}
 }
+
+/* language switch */
+.langs{display:flex;gap:6px;margin-inline-start:auto;margin-inline-end:12px}
+.langs button{font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#22463A;
+  background:transparent;border:1px solid rgba(34,70,58,.28);border-radius:8px;padding:5px 10px}
+.langs button.on{background:#1E6F5C;color:#F3F7F3;border-color:#1E6F5C}
+/* the date in each day chip is a machine string: keep it LTR in both languages */
+[dir="rtl"] .days button{direction:ltr;unicode-bidi:isolate}
+[dir="rtl"] .days button::first-line{unicode-bidi:isolate}

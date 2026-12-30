@@ -36,6 +36,24 @@ def explain(row) -> str:
     return "فرق واضح فوق المعدل الطبيعي للساعة دي من الأسبوع"
 
 
+def english_time(hour: int) -> str:
+    suffix = "AM" if hour < 12 else "PM"
+    h = hour % 12 or 12
+    return f"{h} {suffix}"
+
+
+def explain_en(row) -> str:
+    gap = row["gap_kw"]
+    load = row["actual_kw"]
+    if gap >= 3.0:
+        return "draw is far above the usual for this hour, the shape of a big appliance running when it should not"
+    if load >= 4.0:
+        return "the draw itself is high, not just above the forecast"
+    if 18 <= row["hour"] <= 22:
+        return "peak hours, and the gap is over the line, so something extra ran into the evening"
+    return "a clear gap above the normal level for this hour of the week"
+
+
 def day_payload(date: str):
     rows = SCORED[SCORED["date"] == date].sort_values("hour")
     if rows.empty:
@@ -45,11 +63,13 @@ def day_payload(date: str):
         "hours": [{
             "hour": int(r["hour"]),
             "label": arabic_time(int(r["hour"])),
+            "label_en": english_time(int(r["hour"])),
             "actual": round(float(r["actual_kw"]), 2),
             "pred": round(float(r["pred_kw"]), 2),
             "gap": round(float(r["gap_kw"]), 2),
             "flag": int(r["flag"]),
             "why": explain(r),
+            "why_en": explain_en(r),
         } for _, r in rows.iterrows()],
     }
 
@@ -92,10 +112,13 @@ class Handler(SimpleHTTPRequestHandler):
             return self._json({"rows": [{
                 "date": str(r["date"]),
                 "label": arabic_time(int(r["hour"])),
+                "label_en": english_time(int(r["hour"])),
+            "label_en": english_time(int(r["hour"])),
                 "actual": round(float(r["actual_kw"]), 2),
                 "pred": round(float(r["pred_kw"]), 2),
                 "gap": round(float(r["gap_kw"]), 2),
                 "why": explain(r),
+                "why_en": explain_en(r),
             } for _, r in top.iterrows()]})
         return super().do_GET()
 

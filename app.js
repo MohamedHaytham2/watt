@@ -1,8 +1,68 @@
 const el = id => document.getElementById(id);
 let currentDay = null;
+let lang = 'en';
+let lastDay = null;
+let lastTop = null;
+let lastMeta = null;
+
+const T = {
+  en: {
+    title: 'Watt · the house, hour by hour',
+    brand: 'Watt',
+    tagline: 'The house hour by hour, and the hours that waste power',
+    src: 'UCI data · one house · 2 million minute readings',
+    kicker: 'Suspicious hours in 2010',
+    hours: 'hours',
+    sub_a: 'above the forecast by more than 3x the spread, out of',
+    sub_b: 'hours in the year. The extra energy in them is',
+    kwh: 'kWh.',
+    daytitle: 'Pick a day',
+    l_actual: 'consumption', l_pred: 'forecast', l_flag: 'suspicious hour',
+    day_flags_title: 'Suspicious hours that day',
+    top_title: 'The 8 biggest gaps in the year',
+    pick_day: 'Pick a day above',
+    s_mae: 'MAE, kW', s_base: 'baseline (same hour last week)', s_improve: 'better than the baseline',
+    footer: 'Code from scratch · UCI Individual household electric power consumption · MH©2027',
+    vs: 'kW against a forecast of', none: 'No hour over the line that day'
+  },
+  ar: {
+    title: 'واط · استهلاك البيت ساعة بساعة',
+    brand: 'واط',
+    tagline: 'استهلاك البيت ساعة بساعة، والساعات اللي فيها هدر',
+    src: 'بيانات UCI · بيت واحد · ٢ مليون قراءة دقيقة',
+    kicker: 'الساعات المشتبه فيها في ٢٠١٠',
+    hours: 'ساعة',
+    sub_a: 'فوق التوقع بفرق أكبر من ٣ أضعاف التشتت، من',
+    sub_b: 'ساعة في السنة. الطاقة الزيادة فيها',
+    kwh: 'ك.و.س.',
+    daytitle: 'اختار يوم',
+    l_actual: 'الاستهلاك', l_pred: 'التوقع', l_flag: 'ساعة مشتبه فيها',
+    day_flags_title: 'الساعات المشتبه فيها في اليوم ده',
+    top_title: 'أكبر ٨ فروق في السنة',
+    pick_day: 'اختار يوم من فوق',
+    s_mae: 'MAE ك.و', s_base: 'خط الأساس (نفس الساعة الأسبوع اللي فات)', s_improve: 'تحسّن عن خط الأساس',
+    footer: 'الكود من الصفر · UCI Individual household electric power consumption · MH©2027',
+    vs: 'ك.و مقابل توقع', none: 'اليوم ده ما فيهوش ساعة فوق الحد'
+  }
+};
+
+function t(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
+
+function applyLang(next) {
+  lang = next === 'ar' ? 'ar' : 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(x => { x.textContent = t(x.getAttribute('data-i18n')); });
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  if (lastDay) { paintDay(lastDay); drawChart(lastDay); }
+  if (lastTop) paintTop(lastTop);
+}
+
 
 async function meta() {
   const data = await (await fetch('/api/meta')).json();
+  lastMeta = data;
   const r = data.results;
   el('flags').textContent = r.flagged_hours;
   el('testhours').textContent = r.test_hours.toLocaleString('en-US');
@@ -41,7 +101,7 @@ function drawChart(day) {
   }).join('');
 
   const labels = day.hours.filter(h => h.hour % 6 === 0)
-    .map(h => `<text x="${x(h.hour)}" y="${H - 8}" font-size="10" fill="#6C7A72" text-anchor="middle">${h.label}</text>`).join('');
+    .map(h => `<text x="${x(h.hour)}" y="${H - 8}" font-size="10" fill="#6C7A72" text-anchor="middle">${lang === 'en' ? (h.label_en || h.label) : h.label}</text>`).join('');
 
   const flags = day.hours.filter(h => h.flag)
     .map(h => `<circle cx="${x(h.hour)}" cy="${y(h.actual)}" r="4.5" fill="#D98A2B"/>`).join('');
@@ -57,23 +117,36 @@ function drawChart(day) {
 async function showDay(date) {
   currentDay = date;
   const day = await (await fetch('/api/day?date=' + date)).json();
+  lastDay = day;
   el('daytitle').textContent = date;
   drawChart(day);
+  paintDay(day);
+}
+
+function paintDay(day) {
   const flagged = day.hours.filter(h => h.flag);
   el('dayflags').innerHTML = flagged.length ? flagged.map(h => `
-    <li><span class="h">${h.label}</span>
-        <span class="w">${h.actual.toFixed(2)} ك.و مقابل توقع ${h.pred.toFixed(2)} — ${h.why}</span>
+    <li><span class="h">${lang === 'en' ? (h.label_en || h.label) : h.label}</span>
+        <span class="w">${h.actual.toFixed(2)} ${t('vs')} ${h.pred.toFixed(2)} — ${lang === 'en' ? (h.why_en || h.why) : h.why}</span>
         <span class="g">+${h.gap.toFixed(2)}</span></li>`).join('')
-    : '<li class="empty">اليوم ده ما فيهوش ساعة فوق الحد</li>';
+    : '<li class="empty">' + t('none') + '</li>';
 }
 
 async function loadTop() {
   const data = await (await fetch('/api/top')).json();
+  lastTop = data;
+  paintTop(data);
+}
+
+function paintTop(data) {
   el('topflags').innerHTML = data.rows.map(r => `
-    <li><span class="h">${r.date}<br>${r.label}</span>
-        <span class="w">${r.actual.toFixed(2)} ك.و مقابل توقع ${r.pred.toFixed(2)} — ${r.why}</span>
+    <li><span class="h">${r.date}<br>${lang === 'en' ? (r.label_en || r.label) : r.label}</span>
+        <span class="w">${r.actual.toFixed(2)} ${t('vs')} ${r.pred.toFixed(2)} — ${lang === 'en' ? (r.why_en || r.why) : r.why}</span>
         <span class="g">+${r.gap.toFixed(2)}</span></li>`).join('');
 }
 
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+applyLang('en');
 meta();
 loadTop();

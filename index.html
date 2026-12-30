@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>واط · استهلاك البيت ساعة بساعة</title>
+<title>Watt · the house, hour by hour</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,26 +13,27 @@
       <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>
     </span>
     <div>
-      <h1>واط</h1>
-      <p>استهلاك البيت ساعة بساعة، والساعات اللي فيها هدر</p>
+      <h1 data-i18n="brand">Watt</h1>
+      <p data-i18n="tagline">The house hour by hour, and the hours that waste power</p>
     </div>
   </div>
-  <span class="src">بيانات UCI · بيت واحد · ٢ مليون قراءة دقيقة</span>
+  <span class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" class="on">EN</button><button type="button" data-lang="ar">العربية</button></span>
+  <span class="src" data-i18n="src">UCI data · one house · 2 million minute readings</span>
 </header>
 
 <div class="rule"></div>
 
 <main>
   <section class="hero">
-    <p class="kicker">الساعات المشتبه فيها في ٢٠١٠</p>
-    <p class="big"><b id="flags">0</b><span>ساعة</span></p>
-    <p class="sub">فوق التوقع بفرق أكبر من ٣ أضعاف التشتت، من <b id="testhours">0</b> ساعة في السنة. الطاقة الزيادة فيها <b id="avoid">0</b> ك.و.س.</p>
+    <p class="kicker" data-i18n="kicker">Suspicious hours in 2010</p>
+    <p class="big"><b id="flags">0</b><span data-i18n="hours">hours</span></p>
+    <p class="sub"><span data-i18n="sub_a">above the forecast by more than 3x the spread, out of</span> <b id="testhours">0</b> <span data-i18n="sub_b">hours in the year. The extra energy in them is</span> <b id="avoid">0</b> <span data-i18n="kwh">kWh.</span></p>
   </section>
 
   <section class="chart-wrap">
     <div class="chart-head">
-      <h2 id="daytitle">اختار يوم</h2>
-      <p class="legend"><i class="l-actual"></i>الاستهلاك <i class="l-pred"></i>التوقع <i class="l-flag"></i>ساعة مشتبه فيها</p>
+      <h2 id="daytitle" data-i18n="daytitle">Pick a day</h2>
+      <p class="legend"><i class="l-actual"></i><span data-i18n="l_actual">consumption</span> <i class="l-pred"></i><span data-i18n="l_pred">forecast</span> <i class="l-flag"></i><span data-i18n="l_flag">suspicious hour</span></p>
     </div>
     <div id="chart" class="chart"></div>
     <div class="days" id="days"></div>
@@ -40,23 +41,23 @@
 
   <section class="two">
     <div class="col">
-      <h2>الساعات المشتبه فيها في اليوم ده</h2>
-      <ul class="flags" id="dayflags"><li class="empty">اختار يوم من فوق</li></ul>
+      <h2 data-i18n="day_flags_title">Suspicious hours that day</h2>
+      <ul class="flags" id="dayflags"><li class="empty" data-i18n="pick_day">Pick a day above</li></ul>
     </div>
     <div class="col">
-      <h2>أكبر ٨ فروق في السنة</h2>
+      <h2 data-i18n="top_title">The 8 biggest gaps in the year</h2>
       <ul class="flags" id="topflags"></ul>
     </div>
   </section>
 
   <section class="stats">
-    <div><b id="s-mae">—</b><i>MAE ك.و</i></div>
-    <div><b id="s-base">—</b><i>خط الأساس (نفس الساعة الأسبوع اللي فات)</i></div>
+    <div><b id="s-mae">—</b><i data-i18n="s_mae">MAE, kW</i></div>
+    <div><b id="s-base">—</b><i data-i18n="s_base">baseline (same hour last week)</i></div>
     <div><b id="s-r2">—</b><i>R²</i></div>
-    <div><b id="s-improve">—</b><i>تحسّن عن خط الأساس</i></div>
+    <div><b id="s-improve">—</b><i data-i18n="s_improve">better than the baseline</i></div>
   </section>
 </main>
-<footer>الكود من الصفر · UCI Individual household electric power consumption · MH©2027</footer>
+<footer data-i18n="footer">Code from scratch · UCI Individual household electric power consumption · MH©2027</footer>
 <script src="app.js"></script>
 </body>
 </html>
