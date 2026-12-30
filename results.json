@@ -1,0 +1,27 @@
+{
+  "baseline_lag168_mae_kw": 0.5992,
+  "baseline_lag168_r2": -0.2075,
+  "mae_improvement_pct": 43.4,
+  "raw_rows": 2075259,
+  "hours_used": 34157,
+  "modelled_hours": 33989,
+  "train_hours": 26365,
+  "test_hours": 7624,
+  "test_period": [
+    "2010-01-01 00:00:00",
+    "2010-11-26 20:00:00"
+  ],
+  "mae_kw": 0.3389,
+  "rmse_kw": 0.4916,
+  "r2": 0.605,
+  "mape_pct": 42.28,
+  "residual_sigma_kw": 0.4771,
+  "flag_threshold_kw": 1.4314,
+  "flagged_hours": 109,
+  "flagged_share_pct": 1.43,
+  "flagged_energy_kwh": 366.7,
+  "avoidable_kwh": 201.4,
+  "test_energy_kwh": 8089.4,
+  "mean_load_kw": 1.061,
+  "night_share_pct": 12.27
+}

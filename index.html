@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>واط · استهلاك البيت ساعة بساعة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="bolt" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>
+    </span>
+    <div>
+      <h1>واط</h1>
+      <p>استهلاك البيت ساعة بساعة، والساعات اللي فيها هدر</p>
+    </div>
+  </div>
+  <span class="src">بيانات UCI · بيت واحد · ٢ مليون قراءة دقيقة</span>
+</header>
+
+<div class="rule"></div>
+
+<main>
+  <section class="hero">
+    <p class="kicker">الساعات المشتبه فيها في ٢٠١٠</p>
+    <p class="big"><b id="flags">0</b><span>ساعة</span></p>
+    <p class="sub">فوق التوقع بفرق أكبر من ٣ أضعاف التشتت، من <b id="testhours">0</b> ساعة في السنة. الطاقة الزيادة فيها <b id="avoid">0</b> ك.و.س.</p>
+  </section>
+
+  <section class="chart-wrap">
+    <div class="chart-head">
+      <h2 id="daytitle">اختار يوم</h2>
+      <p class="legend"><i class="l-actual"></i>الاستهلاك <i class="l-pred"></i>التوقع <i class="l-flag"></i>ساعة مشتبه فيها</p>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="two">
+    <div class="col">
+      <h2>الساعات المشتبه فيها في اليوم ده</h2>
+      <ul class="flags" id="dayflags"><li class="empty">اختار يوم من فوق</li></ul>
+    </div>
+    <div class="col">
+      <h2>أكبر ٨ فروق في السنة</h2>
+      <ul class="flags" id="topflags"></ul>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><b id="s-mae">—</b><i>MAE ك.و</i></div>
+    <div><b id="s-base">—</b><i>خط الأساس (نفس الساعة الأسبوع اللي فات)</i></div>
+    <div><b id="s-r2">—</b><i>R²</i></div>
+    <div><b id="s-improve">—</b><i>تحسّن عن خط الأساس</i></div>
+  </section>
+</main>
+<footer>الكود من الصفر · UCI Individual household electric power consumption · MH©2027</footer>
+<script src="app.js"></script>
+</body>
+</html>
